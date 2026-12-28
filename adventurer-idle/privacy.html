@@ -17,7 +17,7 @@
   .meta{color:var(--muted);font-size:.82rem;margin:0 0 1.2em} .nav{margin-bottom:16px;font-size:.85rem} .nav a{margin-right:14px}
 </style></head><body><main>
   <div class="nav"><a href="index.html">모험가 키우기</a><a href="delete-account.html">계정 삭제</a><a href="#en">English</a></div>
-  <div class="doc"><p class="meta">시행일: 2026-12-27 · 모험가 키우기 (Starbound Adventurer)</p>
+  <div class="doc"><p class="meta">시행일: 2026-12-28 · 모험가 키우기 (Starbound Adventurer)</p>
 <h1>개인정보처리방침</h1>
 <p>모험가 키우기(이하 "게임")는 이름·전화번호·주소·연락처·위치 같은 개인 식별 정보를 묻지 않습니다. 게임 진행에 필요한 최소한의 정보만 아래와 같이 처리합니다.</p>
 <hr>
@@ -30,12 +30,13 @@
 <tr><td>랭킹 기록</td><td>클리어 시간·별의 탑 층수, 레벨, 사용 스킬, 기록 시각</td><td>랭킹 표시(다른 이용자에게 공개)</td></tr>
 <tr><td>(선택) Google 계정 연동 정보</td><td>Google Play 게임즈 로그인을 선택한 경우 계정 식별자</td><td>기기 변경 시 저장 데이터 복원</td></tr>
 <tr><td>광고 식별자·기기 정보·IP 주소·진단 정보</td><td>광고 SDK(Google AdMob)가 처리. IP 주소로 대략적인 지역을 추정할 수 있으며, 게임은 기기의 위치 권한을 요청하지 않습니다.</td><td>광고 제공·분석·부정 방지</td></tr>
+<tr><td>국가 코드</td><td>게임 언어에 따라 정한 국가 코드</td><td>언어에 맞는 우편 표시</td></tr>
 <tr><td>구매 기록</td><td>구매 상품·거래 ID (결제수단 정보는 받지 않음)</td><td>구매 확인·아이템 지급</td></tr>
 </tbody></table>
-<ul><li>게임 설정과 저장 데이터는 기기 안에도 저장되며, 앱을 삭제하면 기기 안의 데이터는 지워집니다.</li></ul>
+<ul><li>게임 설정과 저장 데이터는 기기 안에도 저장되며, 앱을 삭제하면 기기 안의 데이터는 지워집니다. 단, 기기의 Google 백업을 켰다면 백업본이 남아 다시 설치할 때 복원될 수 있습니다.</li></ul>
 <h2>2. 처리를 맡기는 곳</h2>
 <ul>
-<li><strong>뒤끝(TheBackend)</strong>: 게스트 계정, 클라우드 저장, 닉네임, 랭킹 서버 운영.</li>
+<li><strong>뒤끝(TheBackend)</strong>: 게스트·Google 연동 계정, 클라우드 저장, 닉네임, 랭킹, 우편·쿠폰, 구매 영수증 확인.</li>
 <li><strong>Google (Google Play 결제·Google Play 게임즈·AdMob)</strong>: 인앱 결제 처리, (선택) 계정 연동, 광고 제공. Google 개인정보처리방침: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
 <li>모든 전송 구간은 HTTPS로 암호화됩니다.</li>
 </ul>
@@ -55,7 +56,7 @@
 <p>개인정보 보호책임자: 서비스 운영자 · <a href="mailto:darkname10@gmail.com">darkname10@gmail.com</a><br>방침이 바뀌면 이 페이지와 스토어에 알립니다.</p>
 <hr id="en">
 <h1>Privacy Policy (English)</h1>
-<p class="meta">Effective: 2026-12-27 · Starbound Adventurer</p>
+<p class="meta">Effective: 2026-12-28 · Starbound Adventurer</p>
 <p>Starbound Adventurer does not ask for your name, phone number, address, contacts or location. We process only what the game needs:</p>
 <ul>
 <li><strong>Guest account ID</strong> issued by our game server provider (TheBackend) — for cloud save and rankings.</li>
@@ -65,8 +66,10 @@
 <li><strong>Ranking records</strong> (clear time / tower floor, level, skills used, record time) — shown publicly on rankings.</li>
 <li><strong>(Optional) Google Play Games account ID</strong> if you link it — to restore your save on a new device.</li>
 <li><strong>Advertising ID, device info, IP address and diagnostics</strong>, processed by the ad SDK (Google AdMob) for advertising, analytics and fraud prevention. An IP address may be used to estimate your general area; the game never requests location permission.</li>
+<li><strong>Country code</strong> based on your game language — to show in-game mail in your language.</li>
 <li><strong>Purchase records</strong> (product, transaction ID). We never receive payment card details; payments are handled by Google Play.</li>
 </ul>
+<p>TheBackend runs accounts, cloud save, nicknames, rankings, in-game mail and coupons, and purchase receipt checks for us. Save data is also kept on your device; if Google backup is on, a backup may be restored when you reinstall.</p>
 <p>Data is sent over HTTPS and kept until you delete it. Use Menu → Settings → Delete Account in the game to delete your account and server data (save, nickname, ranking records); it is erased within 1 hour. If you no longer have the game, follow the <a href="delete-account.html">account deletion page</a>; we delete it within 7 days. You can reset your advertising ID or opt out of personalized ads in your device settings. The game is not directed at children under 14.</p>
 <p>Contact: <a href="mailto:darkname10@gmail.com">darkname10@gmail.com</a></p>
 </div></main></body></html>
