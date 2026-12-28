@@ -23,27 +23,29 @@
 <hr>
 <h2>1. 처리하는 정보</h2>
 <table><thead><tr><th>항목</th><th>내용</th><th>목적</th></tr></thead><tbody>
-<tr><td>게스트 계정 식별자</td><td>처음 실행 시 게임 서버(뒤끝)가 발급하는 익명 계정 ID</td><td>클라우드 저장·랭킹 이용</td></tr>
+<tr><td>게스트 계정 식별자</td><td>처음 실행 시 게임 서버가 만드는 익명 계정 ID, 가입일·마지막 접속일</td><td>클라우드 저장·랭킹 이용</td></tr>
 <tr><td>닉네임</td><td>이용자가 직접 정한 닉네임</td><td>랭킹 표시(다른 이용자에게 공개)</td></tr>
 <tr><td>게임 진행 데이터</td><td>레벨·장비·별자리·재화 등 저장 데이터</td><td>클라우드 저장·기기 변경 시 복원</td></tr>
 <tr><td>진행 단계 기록</td><td>가이드·막을 처음 지난 때의 플레이 시간, 처음 쓰러진 막, 앱 버전 (게임 계정과 연결되어 저장 데이터와 함께 보관)</td><td>막히는 구간을 찾아 게임 개선</td></tr>
 <tr><td>랭킹 기록</td><td>클리어 시간·별의 탑 층수, 레벨, 사용 스킬, 기록 시각</td><td>랭킹 표시(다른 이용자에게 공개)</td></tr>
 <tr><td>(선택) Google 계정 연동 정보</td><td>Google Play 게임즈 로그인을 선택한 경우 계정 식별자</td><td>기기 변경 시 저장 데이터 복원</td></tr>
 <tr><td>광고 식별자·기기 정보·IP 주소·진단 정보</td><td>광고 SDK(Google AdMob)가 처리. IP 주소로 대략적인 지역을 추정할 수 있으며, 게임은 기기의 위치 권한을 요청하지 않습니다.</td><td>광고 제공·분석·부정 방지</td></tr>
-<tr><td>국가 코드</td><td>게임 언어에 따라 정한 국가 코드</td><td>언어에 맞는 우편 표시</td></tr>
+<tr><td>국가 코드·게임 언어·앱 버전</td><td>기기 지역 설정의 국가 코드(위치 정보가 아님), 게임에서 고른 언어, 설치한 앱 버전</td><td>국가·언어에 맞는 공지와 우편 표시, 이용 통계</td></tr>
+<tr><td>접속 기록</td><td>게임 서버에 접속할 때의 IP 주소와 오류 기록</td><td>과도한 호출·부정 이용 방지, 장애 확인</td></tr>
 <tr><td>구매 기록</td><td>구매 상품·거래 ID (결제수단 정보는 받지 않음)</td><td>구매 확인·아이템 지급</td></tr>
 </tbody></table>
 <ul><li>게임 설정과 저장 데이터는 기기 안에도 저장되며, 앱을 삭제하면 기기 안의 데이터는 지워집니다. 단, 기기의 Google 백업을 켰다면 백업본이 남아 다시 설치할 때 복원될 수 있습니다.</li></ul>
 <h2>2. 처리를 맡기는 곳</h2>
 <ul>
-<li><strong>뒤끝(TheBackend)</strong>: 게스트·Google 연동 계정, 클라우드 저장, 닉네임, 랭킹, 우편·쿠폰, 구매 영수증 확인.</li>
+<li><strong>Google Cloud (Firebase)</strong>: 게임 서버와 데이터베이스 운영. 게스트·Google 연동 계정, 클라우드 저장, 닉네임, 랭킹, 공지·우편·쿠폰, 구매 영수증 확인 기록을 일본(도쿄) 데이터센터에 보관합니다. 게임이 서버에 연결될 때 암호화된 통신으로 전송되며, 보관 기간은 아래 3번과 같습니다. 원하지 않으면 게임 안에서 계정을 삭제하거나 인터넷 연결 없이 이용할 수 있습니다.</li>
 <li><strong>Google (Google Play 결제·Google Play 게임즈·AdMob)</strong>: 인앱 결제 처리, (선택) 계정 연동, 광고 제공. Google 개인정보처리방침: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
 <li>모든 전송 구간은 HTTPS로 암호화됩니다.</li>
 </ul>
 <h2>3. 보유 및 파기</h2>
 <ul>
 <li>계정·저장·랭킹 데이터는 이용자가 삭제할 때까지 보관하며, 게임 안에서 계정을 삭제하면 서버에서 1시간 안에 파기합니다.</li>
-<li>관계 법령에 따라 보존 의무가 있는 구매 기록은 해당 기간 동안 보관합니다.</li>
+<li>관계 법령에 따라 보존 의무가 있는 구매 기록은 계정 식별자를 지운 뒤 해당 기간 동안 보관합니다.</li>
+<li>접속 기록은 30일 뒤 자동으로 지워집니다.</li>
 </ul>
 <h2>4. 이용자 권리 · 계정 삭제</h2>
 <ul>
@@ -59,17 +61,18 @@
 <p class="meta">Effective: 2026-12-28 · Starbound Adventurer</p>
 <p>Starbound Adventurer does not ask for your name, phone number, address, contacts or location. We process only what the game needs:</p>
 <ul>
-<li><strong>Guest account ID</strong> issued by our game server provider (TheBackend) — for cloud save and rankings.</li>
+<li><strong>Guest account ID</strong> created by our game server, with the dates you joined and last connected — for cloud save and rankings.</li>
 <li><strong>Nickname</strong> you choose — shown to other players on rankings.</li>
 <li><strong>Game progress data</strong> — cloud save and restore.</li>
 <li><strong>Progress milestones</strong> — play time when you first pass each guide step or act, the act where you first fall, and app version. Stored with your save and linked to your game account, used to find and fix parts where players get stuck.</li>
 <li><strong>Ranking records</strong> (clear time / tower floor, level, skills used, record time) — shown publicly on rankings.</li>
 <li><strong>(Optional) Google Play Games account ID</strong> if you link it — to restore your save on a new device.</li>
 <li><strong>Advertising ID, device info, IP address and diagnostics</strong>, processed by the ad SDK (Google AdMob) for advertising, analytics and fraud prevention. An IP address may be used to estimate your general area; the game never requests location permission.</li>
-<li><strong>Country code</strong> based on your game language — to show in-game mail in your language.</li>
+<li><strong>Country code</strong> from your device's region setting (not your location), <strong>game language and app version</strong> — to show notices and mail for your country and language, and for usage statistics.</li>
+<li><strong>Connection logs</strong> (IP address, errors) — to prevent abuse and fix problems; deleted automatically after 30 days.</li>
 <li><strong>Purchase records</strong> (product, transaction ID). We never receive payment card details; payments are handled by Google Play.</li>
 </ul>
-<p>TheBackend runs accounts, cloud save, nicknames, rankings, in-game mail and coupons, and purchase receipt checks for us. Save data is also kept on your device; if Google backup is on, a backup may be restored when you reinstall.</p>
+<p>Our game server and database run on Google Cloud (Firebase) in Tokyo, Japan: accounts, cloud save, nicknames, rankings, notices, in-game mail and coupons, and purchase receipt checks. Purchase records kept for legal reasons are separated from your account ID when you delete your account. Save data is also kept on your device; if Google backup is on, a backup may be restored when you reinstall.</p>
 <p>Data is sent over HTTPS and kept until you delete it. Use Menu → Settings → Delete Account in the game to delete your account and server data (save, nickname, ranking records); it is erased within 1 hour. If you no longer have the game, follow the <a href="delete-account.html">account deletion page</a>; we delete it within 7 days. You can reset your advertising ID or opt out of personalized ads in your device settings. The game is not directed at children under 14.</p>
 <p>Contact: <a href="mailto:darkname10@gmail.com">darkname10@gmail.com</a></p>
 </div></main></body></html>
